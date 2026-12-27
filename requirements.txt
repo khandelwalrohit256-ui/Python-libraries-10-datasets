@@ -1,0 +1,10 @@
+# Baseline dependencies for the existing practice notebooks.
+# Versions are intentionally unpinned until a clean execution audit.
+jupyterlab
+ipykernel
+numpy
+pandas
+matplotlib
+seaborn
+plotly
+openpyxl
