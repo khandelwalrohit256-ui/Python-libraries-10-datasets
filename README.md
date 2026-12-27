@@ -46,7 +46,7 @@ See [DATASETS.md](DATASETS.md) for the file-by-file inventory and suggested anal
 
 ## Getting started
 
-Use Python 3.10 or newer as a starting point. The original notebooks were developed interactively; exact compatible package versions have not yet been established through clean execution.
+Python 3.12 is recommended. Core numerical and plotting versions in requirements.txt match the environment used for the partial execution checks below; JupyterLab, Plotly and Excel support are not fully tested yet.
 
 ```bash
 git clone https://github.com/khandelwalrohit256-ui/Python-libraries-10-datasets.git
@@ -87,11 +87,12 @@ Python-libraries-10-datasets/
 │   └── historical-covid/
 ├── README.md        # Portfolio overview and notebook index
 ├── DATASETS.md      # Data inventory and provenance notes
+├── scripts/validate_notebooks.py # Static notebook and link validation
 ├── requirements.txt # Baseline notebook dependencies
 └── .gitignore       # Local development exclusions
 ```
 
-Notebooks are numbered and grouped by library. Dataset filenames and contents are preserved; their locations are grouped by domain. The notebook data-loading expressions have been updated for the new paths. Historical notebook outputs are retained.
+Notebooks are numbered and grouped by library. Dataset filenames and contents are preserved; their locations are grouped by domain. The notebook data-loading expressions have been updated for the new paths. Historical outputs are retained for unchanged examples; stale outputs for corrected exercises were cleared.
 
 ## Project status
 
@@ -103,11 +104,38 @@ This repository is a **learning and exploratory practice collection**, not a set
 - [x] Categorize data files and update notebook paths
 - [x] Remove tracked Jupyter checkpoints and ignore future local artifacts
 - [ ] Verify data source attribution and redistribution permissions
-- [ ] Test notebook execution in a clean environment
+- [x] Correct selected analysis errors and deprecated APIs
+- [x] Add reproducible random seeds, a smaller benchmark and static validation
+- [x] Run selected code sequences and targeted regression checks
+- [ ] Complete fresh-kernel execution of every notebook
 - [ ] Restore three missing cricket data files and check remaining API compatibility
 - [ ] Develop focused end-to-end EDA case studies with clearly documented findings
 
 For portfolio review, start with the Pandas GroupBy, merging, and visualization notebooks to see the range of data analysis practice.
+
+## Quality checks
+
+Run the standard-library static validator from the repository root:
+
+```bash
+python scripts/validate_notebooks.py
+```
+
+It checks notebook JSON, Python syntax, unique cell IDs, empty code cells, local dataset references and README/catalog links. Three missing original cricket files are explicitly reported as known exceptions, not silently ignored. The GitHub Actions workflow runs the same static checks on pushes and pull requests. Passing static validation does **not** mean every notebook executes.
+
+### Partial execution audit
+
+Code cells were executed sequentially in an isolated Python 3.12 environment (NumPy 2.3.5, Pandas 2.2.3, Matplotlib 3.10.8, Seaborn 0.13.2), using the existing local CSVs for Pandas Series and IMDb exercises.
+
+| Scope | Result |
+|---|---|
+| All three NumPy notebooks | 201 code cells completed |
+| Pandas Series | 99 code cells completed |
+| GroupBy, IMDb section | 40 code cells completed |
+| MultiIndex examples before external data loading | 45 code cells completed |
+| Targeted regression checks | 4 passed: movie count, genre ranking, IPL boundaries and log domain |
+
+These were sequential Python code-cell checks, not full JupyterLab execution with notebook output regeneration. Full dataset provenance, all plotting exercises and all remaining notebook sections still require verification.
 
 ## Known reproducibility gaps
 

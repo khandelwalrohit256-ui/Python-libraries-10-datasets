@@ -1,10 +1,10 @@
-# Baseline dependencies for the existing practice notebooks.
-# Versions are intentionally unpinned until a clean execution audit.
+# Core versions used for the partial execution audit (Python 3.12).
+numpy==2.3.5
+pandas==2.2.3
+matplotlib==3.10.8
+seaborn==0.13.2
+# Additional notebook runtime dependencies; not fully tested yet.
 jupyterlab
 ipykernel
-numpy
-pandas
-matplotlib
-seaborn
 plotly
 openpyxl
