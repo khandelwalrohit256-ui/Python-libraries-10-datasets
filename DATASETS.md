@@ -76,4 +76,4 @@ For each verified dataset, record:
 - License and attribution requirements
 - Schema, dimensions, missing-value conventions and any cleaning performed
 
-The suggested analyses above are future practice ideas, not completed findings.
+The suggested analyses above are practice ideas, not completed findings. Three datasets have new worked-example notebooks with observed dimensions, cleaning steps and findings: [case studies](case-studies/README.md). Upstream sources and licenses remain unverified.
