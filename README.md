@@ -2,7 +2,7 @@
 
 Hands-on Jupyter notebook practice with Python's scientific computing and data analysis libraries, using small examples and real-world-style datasets to build a foundation for data science and machine learning.
 
-**12 notebooks** · **24 data files (22 CSV, 2 Excel)** · **NumPy, Pandas, Matplotlib, Seaborn and Plotly**
+**15 notebooks (12 library practice + 3 case studies)** · **24 data files (22 CSV, 2 Excel)** · **NumPy, Pandas, Matplotlib, Seaborn and Plotly**
 
 ## Skills covered
 
@@ -12,6 +12,18 @@ Hands-on Jupyter notebook practice with Python's scientific computing and data a
 | Data manipulation | Pandas Series and DataFrames, grouping, merging, hierarchical indexes and vectorized operations |
 | Data visualization | Matplotlib and Seaborn plotting practice, with Plotly examples |
 | Dataset practice | Tabular data from sports, movies, education, expenses and introductory data science |
+
+## Featured EDA case studies
+
+Three AI-assisted worked examples use the existing datasets to demonstrate an end-to-end workflow: question, data audit, cleaning, aggregation, visualization, evidence-based findings and limitations.
+
+| Case study | Records | Focus |
+|---|---:|---|
+| [IPL match analysis](case-studies/01-ipl-match-analysis.ipynb) | 950 | Historical match volume, team labels and venues |
+| [IMDb movie analysis](case-studies/02-imdb-movie-analysis.ipynb) | 1,000 | Rating distributions, genres and vote counts |
+| [Expense records analysis](case-studies/03-expense-analysis.ipynb) | 277 | Aggregate monthly totals and category summaries |
+
+[View all dashboard previews and independent practice exercises →](case-studies/README.md)
 
 ## Notebook guide
 
@@ -72,6 +84,7 @@ Open a notebook from the table above, select the Python environment, and run cel
 
 ```text
 Python-libraries-10-datasets/
+├── case-studies/    # Three executed EDA notebooks and dashboard previews
 ├── notebooks/
 │   ├── 01-numpy/
 │   ├── 02-pandas/
@@ -96,7 +109,7 @@ Notebooks are numbered and grouped by library. Dataset filenames and contents ar
 
 ## Project status
 
-This repository is a **learning and exploratory practice collection**, not a set of validated end-to-end ML projects. Saved notebook outputs are historical and have not been independently reproduced.
+This repository is a **learning and exploratory practice collection**, not a set of validated end-to-end ML projects. Saved outputs in the original practice notebooks are historical; the three new case studies were executed separately using the tracked datasets.
 
 - [x] Notebook index and data inventory
 - [x] Local setup instructions and baseline dependencies
@@ -109,9 +122,9 @@ This repository is a **learning and exploratory practice collection**, not a set
 - [x] Run selected code sequences and targeted regression checks
 - [ ] Complete fresh-kernel execution of every notebook
 - [ ] Restore three missing cricket data files and check remaining API compatibility
-- [ ] Develop focused end-to-end EDA case studies with clearly documented findings
+- [x] Develop three focused end-to-end EDA worked examples with documented findings
 
-For portfolio review, start with the Pandas GroupBy, merging, and visualization notebooks to see the range of data analysis practice.
+For portfolio review, start with the case studies, then the Pandas GroupBy, merging and visualization practice notebooks. Reproduce the AI-assisted examples independently before presenting them as your own work.
 
 ## Quality checks
 
@@ -121,7 +134,7 @@ Run the standard-library static validator from the repository root:
 python scripts/validate_notebooks.py
 ```
 
-It checks notebook JSON, Python syntax, unique cell IDs, empty code cells, local dataset references and README/catalog links. Three missing original cricket files are explicitly reported as known exceptions, not silently ignored. The GitHub Actions workflow runs the same static checks on pushes and pull requests. Passing static validation does **not** mean every notebook executes.
+It checks both practice and case-study notebook JSON, Python syntax, unique cell IDs, empty code cells, local dataset references and README/catalog links. Three missing original cricket files are explicitly reported as known exceptions, not silently ignored. The GitHub Actions workflow runs the same static checks on pushes and pull requests. Passing static validation does **not** mean every notebook executes.
 
 ### Partial execution audit
 
@@ -133,15 +146,16 @@ Code cells were executed sequentially in an isolated Python 3.12 environment (Nu
 | Pandas Series | 99 code cells completed |
 | GroupBy, IMDb section | 40 code cells completed |
 | MultiIndex examples before external data loading | 45 code cells completed |
+| Three EDA case studies | All 15 code cells executed sequentially on local datasets; chart outputs saved |
 | Targeted regression checks | 4 passed: movie count, genre ranking, IPL boundaries and log domain |
 
-These were sequential Python code-cell checks, not full JupyterLab execution with notebook output regeneration. Full dataset provenance, all plotting exercises and all remaining notebook sections still require verification.
+The original practice checks were sequential Python code-cell checks, not full JupyterLab execution with notebook output regeneration. The new case-study code cells were executed sequentially with saved tables and dashboard outputs. Full dataset provenance, all plotting exercises and all remaining notebook sections still require verification.
 
 ## Known reproducibility gaps
 
 - [Matplotlib fundamentals](notebooks/03-matplotlib/01-matplotlib-fundamentals.ipynb) references `sharma-kohli.csv`, `vk.csv` and `gayle-175.csv`, none of which were tracked before restructuring. Supply the original files in `datasets/cricket/` to run those examples; other cells can be explored independently.
 - Some plots retrieve external datasets through Seaborn or a remote CSV URL.
-- The notebooks retain historical outputs; full fresh-kernel execution and dataset source/license verification remain pending.
+- The original practice notebooks retain historical outputs; full fresh-kernel execution and dataset source/license verification remain pending.
 
 ## Maintainer
 

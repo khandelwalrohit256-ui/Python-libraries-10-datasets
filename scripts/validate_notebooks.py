@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOKS = ROOT / "notebooks"
+CASE_STUDIES = ROOT / "case-studies"
 DATASETS = ROOT / "datasets"
 KNOWN_MISSING = {
     ("notebooks/03-matplotlib/01-matplotlib-fundamentals.ipynb", "cricket/sharma-kohli.csv"),
@@ -19,9 +20,11 @@ def validate():
     errors = []
     notes = []
     count = 0
-    notebook_paths = sorted(NOTEBOOKS.rglob("*.ipynb"))
+    notebook_paths = sorted([*NOTEBOOKS.rglob("*.ipynb"), *CASE_STUDIES.rglob("*.ipynb")])
     if not notebook_paths:
         errors.append("No notebooks found")
+    if not CASE_STUDIES.is_dir():
+        errors.append("Case-study directory is missing")
     if not DATASETS.is_dir():
         errors.append("Dataset directory is missing")
 
@@ -81,7 +84,7 @@ def validate():
                     else:
                         errors.append(f"{label}: dataset not found: {target}")
 
-    for name in ("README.md", "DATASETS.md"):
+    for name in ("README.md", "DATASETS.md", "case-studies/README.md"):
         path = ROOT / name
         if not path.is_file():
             errors.append(f"{name}: missing")
